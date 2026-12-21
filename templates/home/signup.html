@@ -1,9 +1,13 @@
+
 {% extends 'home/base.html' %}
 
 {% block title %}Sign Up | CodeVault{% endblock %}
 
 {% block body %}
+
 <style>
+
+    /* Main Authentication Page */
     .auth-page {
         min-height: 85vh;
         display: flex;
@@ -11,72 +15,38 @@
         justify-content: center;
         padding: 45px 18px;
         background:
-    linear-gradient(rgba(5, 10, 25, 0.48), rgba(5, 10, 25, 0.65)),
-    url("/static/images/pngtree-notebook-computer-electronic-equipment-science-and-technology-particles-picture-image_1677481.jpg")
-    center center / cover no-repeat;
+            linear-gradient(rgba(5, 10, 25, 0.48), rgba(5, 10, 25, 0.65)),
+            url("/static/images/pngtree-notebook-computer-electronic-equipment-science-and-technology-particles-picture-image_1677481.jpg")
+            center center / cover no-repeat;
         border-radius: 18px;
     }
 
-   .auth-card {
-    width: 100%;
-    max-width: 460px;
-    padding: 36px;
-    color: #f8fafc;
+    /* Glassmorphism Card */
+    .auth-card {
+        width: 100%;
+        max-width: 460px;
+        padding: 36px;
+        color: #f8fafc;
+        background: rgba(15, 25, 48, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(148, 180, 255, 0.28);
+        border-radius: 22px;
+        box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.35),
+            0 0 30px rgba(59, 130, 246, 0.10);
+        transition: border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+    }
 
-    /* 1. Transparency */
-    background: rgba(15, 25, 48, 0.72);
+    .auth-card:hover {
+        border-color: rgba(129, 140, 248, 0.48);
+        box-shadow:
+            0 28px 75px rgba(0, 0, 0, 0.42),
+            0 0 35px rgba(99, 102, 241, 0.16);
+    }
 
-    /* 2. Background blur */
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    /* 3. Glass border */
-    border: 1px solid rgba(148, 180, 255, 0.28);
-    border-radius: 22px;
-
-    /* 4. Blue-purple glow */
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.35),
-        0 0 30px rgba(59, 130, 246, 0.10);
-
-    /* 5. Smooth animation */
-    transition: border-color 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.auth-card:hover {
-    border-color: rgba(129, 140, 248, 0.48);
-    box-shadow:
-        0 28px 75px rgba(0, 0, 0, 0.42),
-        0 0 35px rgba(99, 102, 241, 0.16);
-}
-
-    /* Transparent glass effect */
-    background: rgba(15, 25, 48, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    /* Soft glass border */
-    border: 1px solid rgba(148, 180, 255, 0.28);
-    border-radius: 22px;
-
-    /* Depth and subtle blue glow */
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.35),
-        0 0 30px rgba(59, 130, 246, 0.10);
-
-    /* Smooth hover animation */
-    transition: border-color 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.auth-card:hover {
-    border-color: rgba(129, 140, 248, 0.48);
-
-    box-shadow:
-        0 28px 75px rgba(0, 0, 0, 0.42),
-        0 0 35px rgba(99, 102, 241, 0.16);
-}
+    /* Logo */
     .auth-logo {
         width: 190px;
         height: 60px;
@@ -89,10 +59,11 @@
         font-size: 29px;
         font-weight: 800;
         box-shadow:
-    0 8px 25px rgba(99, 102, 241, 0.30),
-    0 0 35px rgba(99, 102, 241, 0.15);
+            0 8px 25px rgba(99, 102, 241, 0.30),
+            0 0 35px rgba(99, 102, 241, 0.15);
     }
 
+    /* Heading */
     .auth-card h2 {
         font-size: 28px;
         font-weight: 750;
@@ -107,6 +78,7 @@
         font-size: 14px;
     }
 
+    /* Form Labels */
     .auth-card .form-label {
         color: #dce5f5;
         font-size: 14px;
@@ -114,6 +86,7 @@
         margin-bottom: 7px;
     }
 
+    /* Input Fields */
     .auth-card .form-control {
         padding: 11px 13px;
         color: #f8fafc;
@@ -133,6 +106,56 @@
         box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.17);
     }
 
+    /* Password Visibility */
+    .password-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .password-wrapper .form-control {
+        padding-right: 50px;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: none;
+        color: #aab5cc;
+        cursor: pointer;
+        padding: 0;
+        z-index: 10;
+        transition: color 0.2s ease;
+    }
+
+    .password-toggle:hover {
+        color: #ffffff;
+    }
+
+    .password-toggle:focus {
+        outline: none;
+        color: #a5b4fc;
+    }
+
+    .password-toggle svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* Signup Button */
     .auth-btn {
         width: 100%;
         padding: 13px;
@@ -146,12 +169,13 @@
     }
 
     .auth-btn:hover {
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.42);
-    filter: brightness(1.08);
-}
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(99, 102, 241, 0.42);
+        filter: brightness(1.08);
+    }
 
+    /* Footer */
     .auth-footer {
         color: #aab5cc;
         text-align: center;
@@ -170,6 +194,7 @@
         text-decoration: underline;
     }
 
+    /* Responsive Design */
     @media (max-width: 480px) {
         .auth-card {
             padding: 28px 22px;
@@ -179,28 +204,46 @@
             font-size: 25px;
         }
     }
+
 </style>
 
+
 <div class="auth-page">
+
     <div class="auth-card">
+
+        <!-- Logo -->
         <div class="auth-logo">CodeVault</div>
 
+        <!-- Heading -->
         <h2>Create Your Account</h2>
+
         <p class="auth-subtitle">
             Join CodeVault and start your learning journey.
         </p>
 
+
+        <!-- Error Message -->
         {% if error %}
             <div class="alert alert-danger" role="alert">
                 {{ error }}
             </div>
         {% endif %}
 
+
+        <!-- Signup Form -->
         <form method="POST" action="{% url 'signup' %}">
+
             {% csrf_token %}
 
+
+            <!-- Username -->
             <div class="mb-3">
-                <label for="username" class="form-label">Username</label>
+
+                <label for="username" class="form-label">
+                    Username
+                </label>
+
                 <input
                     type="text"
                     name="username"
@@ -210,10 +253,17 @@
                     autocomplete="username"
                     required
                 >
+
             </div>
 
+
+            <!-- Email -->
             <div class="mb-3">
-                <label for="email" class="form-label">Email Address</label>
+
+                <label for="email" class="form-label">
+                    Email Address
+                </label>
+
                 <input
                     type="email"
                     name="email"
@@ -223,46 +273,168 @@
                     autocomplete="email"
                     required
                 >
+
             </div>
 
+
+            <!-- Password -->
             <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    class="form-control"
-                    placeholder="Create a strong password"
-                    autocomplete="new-password"
-                    required
-                >
+
+                <label for="password" class="form-label">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Create a strong password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePasswordVisibility('password', this)"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+
+                            <circle cx="12" cy="12" r="3"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
             </div>
 
+
+            <!-- Confirm Password -->
             <div class="mb-4">
+
                 <label for="confirm_password" class="form-label">
                     Confirm Password
                 </label>
-                <input
-                    type="password"
-                    name="confirm_password"
-                    id="confirm_password"
-                    class="form-control"
-                    placeholder="Enter your password again"
-                    autocomplete="new-password"
-                    required
-                >
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        id="confirm_password"
+                        class="form-control"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePasswordVisibility('confirm_password', this)"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+
+                            <circle cx="12" cy="12" r="3"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
             </div>
 
+
+            <!-- Submit Button -->
             <button type="submit" class="auth-btn">
                 Create Account &rarr;
             </button>
+
         </form>
 
+
+        <!-- Login Link -->
         <p class="auth-footer">
+
             Already have an account?
-            <a href="{% url 'login' %}">Sign In</a>
+
+            <a href="{% url 'login' %}">
+                Sign In
+            </a>
+
         </p>
+
     </div>
+
 </div>
+
+
+<!-- Show / Hide Password JavaScript -->
+<script>
+
+    function togglePasswordVisibility(inputId, button) {
+
+        const passwordInput = document.getElementById(inputId);
+
+        const eyeIcon = button.querySelector("svg");
+
+        if (passwordInput.type === "password") {
+
+            // Show Password
+            passwordInput.type = "text";
+
+            // Change to Eye Slash
+            eyeIcon.innerHTML = `
+                <path d="M3 3l18 18"/>
+
+                <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
+
+                <path d="M9.9 5.2A10.8 10.8 0 0112 5
+                c6.4 0 10 7 10 7a15 15 0 01-3.2 3.9"/>
+
+                <path d="M6.2 6.2C3.5 8.1 2 12 2 12
+                s3.6 7 10 7a10.5 10.5 0 004.2-.9"/>
+            `;
+
+            button.setAttribute("aria-label", "Hide password");
+            button.setAttribute("title", "Hide password");
+
+        } else {
+
+            // Hide Password
+            passwordInput.type = "password";
+
+            // Restore Normal Eye
+            eyeIcon.innerHTML = `
+                <path d="M2 12s3.6-7 10-7
+                10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+
+                <circle cx="12" cy="12" r="3"/>
+            `;
+
+            button.setAttribute("aria-label", "Show password");
+            button.setAttribute("title", "Show password");
+
+        }
+
+    }
+
+</script>
+
 {% endblock %}
- 
