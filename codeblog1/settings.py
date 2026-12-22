@@ -60,6 +60,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
+    "storages",
+
     "home.apps.HomeConfig",
     "blog.apps.BlogConfig",
 ]
@@ -171,14 +173,24 @@ STATICFILES_DIRS = [
 
 
 # --------------------------------------------------
-# FILE STORAGE
-# Temporary local media configuration
-# Cloudflare R2 will be configured separately
+# FILE STORAGE - TIGRIS
+# Persistent cloud storage for PDFs and uploads
 # --------------------------------------------------
 
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
+
+TIGRIS_ACCESS_KEY_ID = os.environ.get("TIGRIS_ACCESS_KEY_ID")
+
+TIGRIS_SECRET_ACCESS_KEY = os.environ.get("TIGRIS_SECRET_ACCESS_KEY")
+
+TIGRIS_BUCKET_NAME = os.environ.get("TIGRIS_BUCKET_NAME")
+
+TIGRIS_ENDPOINT_URL = os.environ.get(
+    "TIGRIS_ENDPOINT_URL",
+    "https://t3.storage.dev"
+)
 
 
 # --------------------------------------------------
@@ -187,7 +199,20 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "access_key": TIGRIS_ACCESS_KEY_ID,
+            "secret_key": TIGRIS_SECRET_ACCESS_KEY,
+            "bucket_name": TIGRIS_BUCKET_NAME,
+            "endpoint_url": TIGRIS_ENDPOINT_URL,
+            "region_name": "auto",
+            "addressing_style": "virtual",
+            "signature_version": "s3v4",
+            "default_acl": None,
+            "querystring_auth": True,
+            "querystring_expire": 3600,
+            "file_overwrite": False,
+        },
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
