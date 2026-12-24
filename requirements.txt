@@ -1,3 +1,4 @@
+
 Django
 dj-database-url
 psycopg[binary]
@@ -6,3 +7,4 @@ boto3
 whitenoise
 gunicorn
 Pillow
+django-environ
