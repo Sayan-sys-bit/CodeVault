@@ -50,6 +50,6 @@ CodeVault is a practical project exploring Django web development, authenticatio
 
 **Explore the code, try the live application, and follow the project's evolution.**
 
-🔗 **Live Demo:** [(https://code-vault-kqw6.vercel.app/)]
+🔗 [Live Demo](https://code-vault-kgw6.vercel.app/)
 
 
