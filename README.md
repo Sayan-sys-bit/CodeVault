@@ -2,7 +2,7 @@
 
 ### Less searching. More building.
 
-**🚀 [Visit the Live Website](https://codevault-car5.onrender.com)**
+**🚀 [Visit the Live Website](https://code-vault-kqw6.vercel.app/)**
 
 **CodeVault** is a Django-powered web platform designed to help students and aspiring developers discover programming resources, explore code examples, and organize useful learning materials in one place.
 
