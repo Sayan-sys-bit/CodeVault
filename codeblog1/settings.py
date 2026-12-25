@@ -210,7 +210,7 @@ STORAGES = {
             "bucket_name": TIGRIS_BUCKET_NAME,
             "endpoint_url": TIGRIS_ENDPOINT_URL,
             "region_name": "auto",
-            "addressing_style": "virtual",
+            "addressing_style": "path",
             "signature_version": "s3v4",
             "default_acl": None,
             "querystring_auth": True,

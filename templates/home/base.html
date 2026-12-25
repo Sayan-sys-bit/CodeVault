@@ -5,7 +5,7 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/png" href="{% static 'images/favicon-16x16.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon-32x32.png' %}">
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -445,10 +445,14 @@ body {
 
             <!-- BRAND -->
 
-            <a class="navbar-brand" href="/">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{% static 'images/favicon-32x32.png' %}"
+                    alt="CodeVault"
+                    width="35"
+                    height="35"
+                    class="me-2">
                 CodeVault
             </a>
-
 
             <!-- MOBILE TOGGLER -->
 
