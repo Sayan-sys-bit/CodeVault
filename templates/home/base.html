@@ -17,6 +17,15 @@
 
     <style>
 
+        .navbar .navbar-brand .logo-c {
+            color: #b10000 !important;
+        }
+
+        .navbar .navbar-brand span:not(.logo-c) {
+            color: #ff8e72 !important;
+        }
+
+
         /* ================= GENERAL ================= */
 
         * {
@@ -59,7 +68,7 @@
         }
 
 
-        /* ================= CODEVAULT BRAND ================= */
+       /* ================= CODEVAULT BRAND ================= */
 
         .navbar-brand {
             display: flex;
@@ -73,10 +82,17 @@
             white-space: nowrap;
         }
 
-        .navbar-brand::first-letter {
-            color: #ff0000;
+        .navbar-brand .logo-c {
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 900 !important;
+            line-height: inherit;
+            letter-spacing: inherit;
+            color: #ff3333 !important;
+            opacity: 1;
+            -webkit-text-stroke: 0.9px currentColor;
         }
-
+        
 
         /* ================= NAVIGATION AREA ================= */
 
@@ -435,7 +451,7 @@
                     height="35"
                     class="me-2">
 
-                CodeVault
+                <span class="logo-c">C</span><span>odeVault</span>
 
             </a>
 
@@ -452,6 +468,7 @@
                 aria-label="Toggle navigation">
 
                 <span class="navbar-toggler-icon"></span>
+                <span class="logo-c">C</span>odeVault
 
             </button>
 
