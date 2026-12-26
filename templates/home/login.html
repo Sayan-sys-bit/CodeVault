@@ -7,7 +7,6 @@
 
 <style>
 
-    /* Main Authentication Page */
     .auth-page {
         min-height: 85vh;
         display: flex;
@@ -21,7 +20,6 @@
         border-radius: 18px;
     }
 
-    /* Login Card */
     .auth-card {
         width: 100%;
         max-width: 440px;
@@ -33,7 +31,6 @@
         box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
     }
 
-    /* Logo */
     .auth-logo {
         width: 190px;
         height: 64px;
@@ -48,7 +45,6 @@
         box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
     }
 
-    /* Heading */
     .auth-card h2 {
         font-size: 29px;
         font-weight: 750;
@@ -59,11 +55,29 @@
     .auth-subtitle {
         color: #aab5cc;
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 25px;
         font-size: 14px;
     }
 
-    /* Form Labels */
+    /* Dynamic Login Warning */
+    .login-warning {
+        padding: 14px 16px;
+        margin-bottom: 23px;
+        border-radius: 11px;
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        color: #fde68a;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .login-warning strong {
+        display: block;
+        color: #fbbf24;
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
     .auth-card .form-label {
         color: #dce5f5;
         font-size: 14px;
@@ -71,7 +85,6 @@
         margin-bottom: 8px;
     }
 
-    /* Input Fields */
     .auth-card .form-control {
         padding: 13px 14px;
         color: #f8fafc;
@@ -91,7 +104,6 @@
         box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.17);
     }
 
-    /* Password Visibility */
     .password-wrapper {
         position: relative;
         width: 100%;
@@ -140,7 +152,6 @@
         stroke-linejoin: round;
     }
 
-    /* Sign In Button */
     .auth-btn {
         width: 100%;
         padding: 13px;
@@ -159,7 +170,6 @@
         box-shadow: 0 9px 24px rgba(99, 102, 241, 0.3);
     }
 
-    /* Footer */
     .auth-footer {
         color: #aab5cc;
         text-align: center;
@@ -178,7 +188,6 @@
         text-decoration: underline;
     }
 
-    /* Responsive Design */
     @media (max-width: 480px) {
         .auth-card {
             padding: 28px 22px;
@@ -207,11 +216,47 @@
         </p>
 
 
+        <!-- Dynamic Login Warning -->
+        {% if next %}
+
+            <div class="login-warning" role="alert">
+
+                <strong>Login Required!</strong>
+
+                {% with destination=next|lower %}
+
+                    {% if 'community' in destination %}
+
+                        To access Community Materials, please log in to your account.
+
+                    {% elif 'my-resources' in destination %}
+
+                        To access My Resources, please log in to your account.
+
+                    {% elif 'blog' in destination %}
+
+                        To access Code Insights, please log in to your account.
+
+                    {% else %}
+
+                        To access this section, please log in to your account.
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+        {% endif %}
+
+
         <!-- Error Message -->
         {% if error %}
+
             <div class="alert alert-danger" role="alert">
                 {{ error }}
             </div>
+
         {% endif %}
 
 
@@ -219,6 +264,13 @@
         <form method="POST" action="{% url 'login' %}">
 
             {% csrf_token %}
+
+            <!-- Preserve original destination -->
+            <input
+                type="hidden"
+                name="next"
+                value="{{ next|default:'' }}"
+            >
 
             <!-- Username -->
             <div class="mb-3">
@@ -259,7 +311,6 @@
                         required
                     >
 
-                    <!-- Eye Toggle Button -->
                     <button
                         type="button"
                         class="password-toggle"
@@ -268,12 +319,12 @@
                         title="Show password"
                     >
 
-                        <!-- Visible Eye SVG -->
                         <svg
                             id="eyeIcon"
                             viewBox="0 0 24 24"
                             aria-hidden="true"
                         >
+
                             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
 
                             <circle cx="12" cy="12" r="3"/>
@@ -329,18 +380,13 @@
 
             if (password.type === "password") {
 
-                // Show Password
                 password.type = "text";
 
-                // Change eye to eye-slash
                 eyeIcon.innerHTML = `
                     <path d="M3 3l18 18"/>
-
                     <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
-
                     <path d="M9.9 5.2A10.8 10.8 0 0112 5
                     c6.4 0 10 7 10 7a15 15 0 01-3.2 3.9"/>
-
                     <path d="M6.2 6.2C3.5 8.1 2 12 2 12
                     s3.6 7 10 7a10.5 10.5 0 004.2-.9"/>
                 `;
@@ -355,10 +401,8 @@
 
             } else {
 
-                // Hide Password
                 password.type = "password";
 
-                // Restore normal eye
                 eyeIcon.innerHTML = `
                     <path d="M2 12s3.6-7 10-7
                     10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
